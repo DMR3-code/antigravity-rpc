@@ -1,10 +1,19 @@
 {
   "name": "antigravity-rpc",
-  "displayName": "Antigravity Discord RPC",
+  "displayName": "Discord RPC for Antigravity",
   "description": "Discord Rich Presence integration for Antigravity IDE - Display your active files and AI agent tasks",
   "version": "1.0.0",
-  "publisher": "antigravity",
-  "icon": "icon.png",
+  "publisher": "DMR3-code",
+  "icon": "logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DMR3-code/antigravity-rpc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DMR3-code/antigravity-rpc/issues"
+  },
+  "homepage": "https://github.com/DMR3-code/antigravity-rpc#readme",
+  "license": "MIT",
   "engines": {
     "vscode": "^1.90.0"
   },
