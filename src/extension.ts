@@ -206,9 +206,8 @@ function checkStatusFile() {
     });
 }
 
-function getConfigString(key: string, defaultValue: string): string {
-    return vscode.workspace.getConfiguration('antigravity-rpc').get<string>(key, defaultValue);
-}
+const clientId = '1510513707073929367'; // User's Discord Application ID
+
 
 function initRPC() {
     client = new RPC.Client({ transport: 'ipc' });
@@ -224,7 +223,6 @@ function initRPC() {
         setTimeout(initRPC, 10000); // Auto-reconnect
     });
 
-    const clientId = getConfigString('clientId', '1510513707073929367');
     client.login({ clientId }).catch((err: any) => {
         console.error('Failed to connect to Discord:', err);
         statusBarItem.text = "$(error) RPC: Error";
@@ -247,7 +245,11 @@ function updateActivity() {
     const showLines = getConfig('showLinesOfCode');
     const showTime = getConfig('showTimeElapsed');
 
-    const editor = vscode.window.activeTextEditor;
+    let editor = vscode.window.activeTextEditor;
+    if (!editor && vscode.window.visibleTextEditors && vscode.window.visibleTextEditors.length > 0) {
+        // Fallback to the first visible editor if activeTextEditor is undefined (e.g., when terminal is focused)
+        editor = vscode.window.visibleTextEditors[0];
+    }
 
     // Helper to get workspace name
     const getWorkspaceName = () => {
