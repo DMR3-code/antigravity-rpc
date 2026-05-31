@@ -1,0 +1,70 @@
+{
+  "name": "antigravity-rpc",
+  "displayName": "Antigravity Discord RPC",
+  "description": "Discord Rich Presence integration for Antigravity IDE - Display your active files and AI agent tasks",
+  "version": "1.0.0",
+  "publisher": "antigravity",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Antigravity Discord RPC",
+      "properties": {
+        "antigravity-rpc.clientId": {
+          "type": "string",
+          "default": "1510513707073929367",
+          "description": "The Discord Application Client ID. Change this to change the Application Name displayed on Discord (e.g., 'Antigravity RPC')."
+        },
+        "antigravity-rpc.showActiveFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the currently active file in Discord Rich Presence."
+        },
+        "antigravity-rpc.showAgentTasks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Track and display Antigravity AI Agent tasks."
+        },
+        "antigravity-rpc.showWorkspaceName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the current workspace or project name."
+        },
+        "antigravity-rpc.showLinesOfCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the number of lines in the active file."
+        },
+        "antigravity-rpc.showTimeElapsed": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the time elapsed since the extension activated or task started."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "discord-rpc": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.15.0"
+  }
+}
