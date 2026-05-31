@@ -285,7 +285,19 @@ function updateActivity() {
     } else if (showFile && editor) {
         // Active editor features
         const fileName = editor.document.fileName.split(/[\\\/]/).pop() || 'Unknown File';
-        const language = editor.document.languageId;
+        let language = editor.document.languageId;
+        
+        // Normalize VS Code specific language IDs to standard icon names
+        const languageMap: { [key: string]: string } = {
+            'jsonc': 'json',
+            'typescriptreact': 'typescript',
+            'javascriptreact': 'javascript',
+            'scminput': 'txt',
+            'git-commit': 'git'
+        };
+        if (languageMap[language]) {
+            language = languageMap[language];
+        }
         const lineCount = editor.document.lineCount;
         const cursorLine = editor.selection.active.line + 1;
 

@@ -2,7 +2,7 @@
   "name": "antigravity-rpc",
   "displayName": "Discord RPC for Antigravity",
   "description": "Discord Rich Presence integration for Antigravity IDE - Display your active files and AI agent tasks",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "DMR3-code",
   "icon": "logo.png",
   "repository": {
